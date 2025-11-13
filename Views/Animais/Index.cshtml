@@ -1,0 +1,32 @@
+﻿
+@model List<SistemaAnimaisMVC.Models.Animal>
+
+@{
+    ViewData["Title"] = "Lista de Animais";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a asp-action="Create" class="btn btn-success mb-3">➕ Novo Animal</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Nome</th>
+            <th>Som</th>
+            <th>Tipo de Alimentação</th>
+            <th>Espécie</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var animal in Model)
+        {
+            <tr>
+                <td>@animal.Nome</td>
+                <td>@animal.EmitirSom()</td>
+                <td>@animal.TipoAlimentacao()</td>
+                <td>@animal.GetType().Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
